@@ -1415,7 +1415,7 @@ function solaris_customize_register( $wp_customize ) {
 		'simple_product_card',
 		array(
 			'label'       => __( 'Use Super Simple Card', 'solaris' ),
-			'description' => __( 'Flat minimal card: no card border, no rounded corners anywhere on the card, and an outlined (not filled) Add to Cart button.', 'solaris' ),
+			'description' => __( 'Flat minimal card: a simple solid card border, no rounded corners anywhere on the card, and an outlined (not filled) Add to Cart button.', 'solaris' ),
 			'section'     => 'solaris_product_cards',
 			'type'        => 'checkbox',
 		)

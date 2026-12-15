@@ -625,9 +625,8 @@ add_filter( 'body_class', function ( $classes ) {
 	return $classes;
 } );
 
-add_filter( 'woocommerce_sale_flash', function ( $html, $post, $product ) {
-	return '<span class="onsale">' . esc_html__( 'Sale', 'solaris' ) . '</span>';
-}, 10, 3 );
+// Product cards keep the regular/sale price display, but do not show a Sale badge.
+remove_action( 'woocommerce_before_shop_loop_item_title', 'woocommerce_show_product_loop_sale_flash', 10 );
 
 add_filter( 'woocommerce_breadcrumb_defaults', function ( $defaults ) {
 	$defaults['delimiter'] = '<span class="woocommerce-breadcrumb__sep" aria-hidden="true">' . solaris_icon( 'chevron-down', array( 'class' => 'woocommerce-breadcrumb__sep-icon' ) ) . '</span>';
