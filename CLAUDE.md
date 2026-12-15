@@ -21,6 +21,9 @@ Untracked items in `wp-content/` — `mu-plugins/`, `plugins/smooth-publisher-in
 - `wp-config.php` has `WP_DEBUG` set to `false` — flip to `true` locally when debugging, don't commit that change.
 - No `wp` CLI on PATH. Check whether Herd provides it under a different binary/path, or use `/wp-admin` / direct DB access instead.
 - No test suite, linter, or build step is configured anywhere in the repo (no `package.json`, no PHPUnit/PHPCS config). There is nothing to run beyond loading pages in the browser at `intalshop.test`.
+- Only static check available: PHP syntax lint with Herd's PHP, e.g. `~/Library/Application\ Support/Herd/bin/php -l wp-content/themes/solaris/inc/woocommerce.php` (Herd ships `php74`–`php85` binaries there; no `wp`).
+- Root `nginx.conf` is a leftover W3 Total Cache deny-rules snippet (plugin not installed here) — not part of site logic.
+- `AGENTS.md` (untracked) is a copy of this file for Codex; keep the two in sync if you change shared guidance.
 
 ## Working in wp-content
 
@@ -30,7 +33,7 @@ Untracked items in `wp-content/` — `mu-plugins/`, `plugins/smooth-publisher-in
 
 ## Solaris theme architecture
 
-`functions.php` is a thin loader: it just `require_once`s each file in `inc/` in a fixed order (see the array at the top of the file). Each `inc/` file owns one concern and is self-contained:
+`functions.php` is a thin loader: it just `require_once`s each file in `inc/` in a fixed order (see the array at the top of the file). Order matters in one place: `customizer-controls.php` loads before `customizer.php` because the settings use its control classes. Each `inc/` file owns one concern and is self-contained:
 
 - `inc/theme-setup.php` — theme supports, nav menu locations, image sizes, footer widget areas.
 - `inc/enqueue.php` — script/style registration. Assets are versioned by `filemtime` (`solaris_asset_version()`), so edits bust cache without bumping `SOLARIS_VERSION`. Many stylesheets/scripts are enqueued conditionally (front page only, WooCommerce active, or a Customizer toggle on) — check the condition there when a new asset doesn't load.
@@ -47,7 +50,7 @@ Untracked items in `wp-content/` — `mu-plugins/`, `plugins/smooth-publisher-in
 
 All AJAX handlers go through `admin-ajax.php` with `check_ajax_referer()` nonces, and reuse `wc_get_template_part( 'content', 'product' )` for card markup — keep new fragments on that same template so cards stay identical everywhere.
 
-**Homepage** (`front-page.php`) is a fixed sequence of `get_template_part( 'template-parts/home/... )` calls (hero, stats, categories, featured-products, why-choose-us, solutions, promo-banner, benefits, testimonials, faq, final-cta) — each section is independently editable/removable there. Other template parts: `template-parts/components/` (search, quick-view, cart-panel, contact-form), `header/`, and `footer/wave-*.php` (footer wave variants picked in the Customizer). Page templates `page-blog.php`, `page-contact.php`, `page-privacy.php`, `page-terms.php` are assigned via "Template Name" in wp-admin.
+**Homepage** (`front-page.php`) is a fixed sequence of `get_template_part( 'template-parts/home/... )` calls (hero, stats, blog-posts, categories, featured-products, why-choose-us, solutions, promo-banner, benefits, testimonials, faq, final-cta) — each section is independently editable/removable there. Other template parts: `template-parts/components/` (search, quick-view, cart-panel, contact-form), `header/`, and `footer/wave-*.php` (footer wave variants picked in the Customizer). Page templates `page-blog.php`, `page-contact.php`, `page-privacy.php`, `page-terms.php` are assigned via "Template Name" in wp-admin.
 
 **Styling**: `assets/css/` is split by concern (one file per component/area, e.g. `variables.css`, `base.css`, `header.css`, `home.css`, `woocommerce.css`) rather than one stylesheet; Customizer-driven values (colors, fonts, header height/gradient) are emitted as CSS custom properties, not hardcoded.
 

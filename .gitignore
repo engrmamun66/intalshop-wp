@@ -57,3 +57,6 @@ Thumbs.db
 # Local tooling
 .playwright-mcp/
 .claude/settings.local.json
+
+
+wp-content/mu-plugins/*.*_smooth-publisher-ink
