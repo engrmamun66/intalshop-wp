@@ -272,7 +272,7 @@ add_action( 'woocommerce_before_shop_loop_item_title', 'solaris_stock_badge', 12
  */
 function solaris_wishlist_button() {
 	global $product;
-	if ( ! $product instanceof WC_Product ) {
+	if ( ! $product instanceof WC_Product || ! solaris_get_option( 'show_wishlist_icon' ) ) {
 		return;
 	}
 	printf(
@@ -597,6 +597,30 @@ add_filter( 'woocommerce_quantity_input_args', function ( $args, $product ) {
 add_filter( 'body_class', function ( $classes ) {
 	if ( ! solaris_get_option( 'show_view_cart_link' ) ) {
 		$classes[] = 'hide-view-cart-link';
+	}
+	return $classes;
+} );
+
+/**
+ * Body class when the card heart is off (Customizer: Product Cards → Show Add
+ * to Favorite Icon) so quick-view.css can slide the eye icon up into the
+ * heart's slot instead of leaving a gap.
+ */
+add_filter( 'body_class', function ( $classes ) {
+	if ( ! solaris_get_option( 'show_wishlist_icon' ) ) {
+		$classes[] = 'hide-wishlist-icon';
+	}
+	return $classes;
+} );
+
+/**
+ * Body class for Customizer: Product Cards → Use Super Simple Card. All the
+ * actual styling is the "Super simple card" block at the end of
+ * woocommerce.css, keyed off this class — markup stays identical either way.
+ */
+add_filter( 'body_class', function ( $classes ) {
+	if ( solaris_get_option( 'simple_product_card' ) ) {
+		$classes[] = 'simple-product-cards';
 	}
 	return $classes;
 } );

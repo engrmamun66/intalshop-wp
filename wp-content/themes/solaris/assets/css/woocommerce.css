@@ -1187,3 +1187,52 @@ body.single-product .woocommerce-message {
 	content: ' *';
 	color: var(--color-error);
 }
+
+/*
+ * Super simple card (Customizer: Product Cards → Use Super Simple Card; body
+ * class .simple-product-cards from inc/woocommerce.php). Strips the gradient
+ * border and every radius on the card and its parts, and swaps the filled
+ * gradient Add to Cart button for an outline. Lives last in the file and
+ * prefixes every selector with `body.simple-product-cards ul.products li.product`
+ * so it outranks the card rules, the global ".woocommerce a.button:not(
+ * .btn--outline)" fill in buttons.css and WooCommerce's own button styling.
+ */
+body.simple-product-cards ul.products li.product,
+body.simple-product-cards .wc-block-grid__product {
+	background-image: none;
+	background-color: var(--color-white);
+	border: 0;
+	border-radius: 0;
+}
+body.simple-product-cards ul.products li.product .quantity,
+body.simple-product-cards ul.products li.product .quantity input.qty,
+body.simple-product-cards ul.products li.product .qty-step,
+body.simple-product-cards ul.products li.product .wishlist-toggle,
+body.simple-product-cards ul.products li.product .quick-view-toggle,
+body.simple-product-cards ul.products li.product .onsale,
+body.simple-product-cards ul.products li.product .featured-badge,
+body.simple-product-cards ul.products li.product .out-of-stock-badge,
+body.simple-product-cards ul.products li.product a.added_to_cart,
+body.simple-product-cards ul.products li.product a.button,
+body.simple-product-cards ul.products li.product button.button,
+body.simple-product-cards .wc-block-grid__product-add-to-cart .wp-block-button__link {
+	border-radius: 0 !important;
+}
+body.simple-product-cards ul.products li.product a.button,
+body.simple-product-cards ul.products li.product button.button,
+body.simple-product-cards .wc-block-grid__product-add-to-cart .wp-block-button__link {
+	background-image: none !important;
+	background-color: transparent !important;
+	color: var(--color-accent);
+	border: 2px solid var(--color-accent);
+	box-shadow: none;
+}
+body.simple-product-cards ul.products li.product a.button:hover,
+body.simple-product-cards ul.products li.product button.button:hover,
+body.simple-product-cards .wc-block-grid__product-add-to-cart .wp-block-button__link:hover {
+	background-image: none !important;
+	background-color: transparent !important;
+	color: var(--color-dark-green);
+	border-color: var(--color-dark-green);
+	box-shadow: none;
+}

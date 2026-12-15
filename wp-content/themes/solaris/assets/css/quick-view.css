@@ -98,6 +98,7 @@ body.quick-view-open { overflow: hidden; }
 	box-shadow: var(--shadow-sm);
 	transition: background var(--transition-base), color var(--transition-base), transform var(--transition-base);
 }
+.hide-wishlist-icon .quick-view-toggle { top: 14px; }
 .quick-view-toggle svg { width: 17px; height: 17px; }
 .quick-view-toggle:hover { transform: scale(1.1); color: var(--color-accent); background: var(--color-white); }
 

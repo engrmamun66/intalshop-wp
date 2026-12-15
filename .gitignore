@@ -60,3 +60,6 @@ Thumbs.db
 
 
 wp-content/mu-plugins/*.*_smooth-publisher-ink
+/Users/mamun/Herd/intalshop/wp-content/*.zip
+wp-content/themes/twentytwentyfive/*.zip
+wp-content/*.zip

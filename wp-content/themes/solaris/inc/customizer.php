@@ -288,6 +288,8 @@ function solaris_customizer_defaults() {
 		'fly_to_cart_clone_bg_color' => '#ffffff',
 		'fly_to_cart_clone_shadow'   => 0,
 		'quick_view_enabled'   => true,
+		'show_wishlist_icon'   => true,
+		'simple_product_card'  => false,
 	) );
 }
 
@@ -1406,6 +1408,26 @@ function solaris_customize_register( $wp_customize ) {
 			'title'       => __( 'Product Cards', 'solaris' ),
 			'panel'       => 'solaris_options',
 			'description' => __( 'Options for the product cards shown on the shop, category and homepage Featured Products grids.', 'solaris' ),
+		)
+	);
+	$wp_customize->add_setting( 'simple_product_card', array( 'default' => $defaults['simple_product_card'], 'sanitize_callback' => 'solaris_sanitize_checkbox' ) );
+	$wp_customize->add_control(
+		'simple_product_card',
+		array(
+			'label'       => __( 'Use Super Simple Card', 'solaris' ),
+			'description' => __( 'Flat minimal card: no card border, no rounded corners anywhere on the card, and an outlined (not filled) Add to Cart button.', 'solaris' ),
+			'section'     => 'solaris_product_cards',
+			'type'        => 'checkbox',
+		)
+	);
+	$wp_customize->add_setting( 'show_wishlist_icon', array( 'default' => $defaults['show_wishlist_icon'], 'sanitize_callback' => 'solaris_sanitize_checkbox' ) );
+	$wp_customize->add_control(
+		'show_wishlist_icon',
+		array(
+			'label'       => __( 'Show Add to Favorite Icon', 'solaris' ),
+			'description' => __( 'A heart icon on each card that lets shoppers save the product to their favorites (stored in their own browser).', 'solaris' ),
+			'section'     => 'solaris_product_cards',
+			'type'        => 'checkbox',
 		)
 	);
 	$wp_customize->add_setting( 'quick_view_enabled', array( 'default' => $defaults['quick_view_enabled'], 'sanitize_callback' => 'solaris_sanitize_checkbox' ) );
