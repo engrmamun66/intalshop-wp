@@ -15,6 +15,9 @@ function solaris_body_classes( $classes ) {
 	if ( solaris_get_option( 'sticky_header' ) ) {
 		$classes[] = 'has-sticky-header';
 	}
+	if ( solaris_get_option( 'radiusless_theme' ) ) {
+		$classes[] = 'radiusless-theme';
+	}
 	return $classes;
 }
 add_filter( 'body_class', 'solaris_body_classes' );

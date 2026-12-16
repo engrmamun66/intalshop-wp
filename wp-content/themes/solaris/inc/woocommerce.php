@@ -614,13 +614,19 @@ add_filter( 'body_class', function ( $classes ) {
 } );
 
 /**
- * Body class for Customizer: Product Cards → Use Super Simple Card. All the
- * actual styling is the "Super simple card" block at the end of
- * woocommerce.css, keyed off this class — markup stays identical either way.
+ * Body classes for Customizer: Product Cards → Button Style / Show Card Border.
+ * Default ("gradient") adds nothing for either; the other values are the
+ * "Product card button styles" / "Product card border" blocks at the end of
+ * woocommerce.css, keyed off these classes.
  */
 add_filter( 'body_class', function ( $classes ) {
-	if ( solaris_get_option( 'simple_product_card' ) ) {
-		$classes[] = 'simple-product-cards';
+	$style = solaris_get_option( 'product_button_style' );
+	if ( $style && 'gradient' !== $style ) {
+		$classes[] = 'product-btn-' . sanitize_html_class( $style );
+	}
+	$border = solaris_get_option( 'card_border_style' );
+	if ( $border && 'gradient' !== $border ) {
+		$classes[] = 'card-border-' . sanitize_html_class( $border );
 	}
 	return $classes;
 } );

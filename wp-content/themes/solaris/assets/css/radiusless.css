@@ -1,0 +1,25 @@
+/*
+ * Radiusless theme (Customizer: Corner Style → Use Radiusless Theme; body class
+ * .radiusless-theme from inc/template-hooks.php). Loaded last.
+ *
+ * 1) Zero the shared radius tokens so every rule that uses var(--radius-*)
+ *    squares off without needing an override.
+ * 2) A blanket !important reset for the many hardcoded radii (50% circles,
+ *    4px, 20px 20px 0 0 ...) that don't go through the tokens. This also
+ *    reaches third-party markup (WooCommerce, blocks) with no theme hook.
+ *
+ * Left alone on purpose: the WP admin bar, and purely decorative art whose
+ * shape IS a circle — hero solar system, jet, fly-birds, preloader spinner,
+ * the fly-to-cart clone. Squaring those would break the artwork, not "style".
+ */
+body.radiusless-theme {
+	--radius-sm: 0;
+	--radius-md: 0;
+	--radius-lg: 0;
+	--radius-pill: 0;
+}
+body.radiusless-theme *:not(#wpadminbar):not(#wpadminbar *):not(.solaris-solar-system):not(.solaris-solar-system *):not(.hero-jet-layer):not(.hero-jet-layer *):not(.fly-birds-layer):not(.fly-birds-layer *):not(.solaris-preloader):not(.solaris-preloader *):not(.fly-to-cart-clone),
+body.radiusless-theme *:not(#wpadminbar):not(#wpadminbar *):not(.solaris-solar-system):not(.solaris-solar-system *):not(.hero-jet-layer):not(.hero-jet-layer *):not(.fly-birds-layer):not(.fly-birds-layer *):not(.solaris-preloader):not(.solaris-preloader *)::before,
+body.radiusless-theme *:not(#wpadminbar):not(#wpadminbar *):not(.solaris-solar-system):not(.solaris-solar-system *):not(.hero-jet-layer):not(.hero-jet-layer *):not(.fly-birds-layer):not(.fly-birds-layer *):not(.solaris-preloader):not(.solaris-preloader *)::after {
+	border-radius: 0 !important;
+}

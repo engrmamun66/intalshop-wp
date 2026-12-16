@@ -145,7 +145,7 @@ body.cart-panel-open { overflow: hidden; }
 	display: flex;
 	align-items: center;
 	flex-wrap: wrap;
-	gap: 4px 12px;
+	gap: 4px 0;
 	/*
 	 * Right padding reserves a dedicated lane for .remove below (positioned
 	 * within it, not flush at the item's true edge) — without this, a long
@@ -165,7 +165,17 @@ body.cart-panel-open { overflow: hidden; }
 	border-bottom: 1px solid var(--color-border);
 }
 .cart-panel__body ul.cart_list li.woocommerce-mini-cart-item:first-child { padding-top: 0; }
-.cart-panel__body .woocommerce-mini-cart-item img {
+/*
+ * ul.cart_list li img — WooCommerce core styles ".woocommerce ul.cart_list li
+ * img" (32px, float:right, margin-left:4px) at higher specificity than a
+ * class-only selector, so the 56px size and the 68px indent of the price line
+ * below (56px image + 12px link gap) silently didn't hold. Matching its
+ * shape here is what makes the name and the "1 × price" line start on the
+ * same x.
+ */
+.cart-panel__body ul.cart_list li.woocommerce-mini-cart-item img {
+	float: none;
+	margin: 0;
 	width: 56px; height: 56px;
 	object-fit: cover;
 	border-radius: var(--radius-sm);
@@ -181,10 +191,24 @@ body.cart-panel-open { overflow: hidden; }
 	font-weight: 600;
 	font-size: 0.92rem;
 }
+/*
+ * This is the plain "1 × 125.00৳" text line, NOT a quantity input — but it
+ * carries WooCommerce's .quantity class, which woocommerce.css styles
+ * site-wide as the +/- stepper pill (fixed 38px height, border, shadow,
+ * white fill, overflow:hidden). Reset every one of those here so the text
+ * doesn't render inside an empty bordered box.
+ */
 .cart-panel__body .woocommerce-mini-cart-item .quantity {
 	display: block;
 	width: 100%;
-	padding-left: 68px;
+	height: auto;
+	padding: 0 0 0 68px;
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+	background: none;
+	overflow: visible;
+	text-align: left;
 	color: var(--color-muted);
 	font-size: 0.85rem;
 }

@@ -163,6 +163,18 @@ function solaris_enqueue_assets() {
 add_action( 'wp_enqueue_scripts', 'solaris_enqueue_assets' );
 
 /**
+ * Customizer: Corner Style → Use Radiusless Theme. Separate, last-loaded
+ * stylesheet (priority 99, after every other theme/WooCommerce sheet) so its
+ * overrides never depend on load order of the sheets it overrides.
+ */
+function solaris_enqueue_radiusless() {
+	if ( solaris_get_option( 'radiusless_theme' ) ) {
+		wp_enqueue_style( 'solaris-radiusless', SOLARIS_URI . '/assets/css/radiusless.css', array( 'solaris-variables' ), solaris_asset_version( '/assets/css/radiusless.css' ) );
+	}
+}
+add_action( 'wp_enqueue_scripts', 'solaris_enqueue_radiusless', 99 );
+
+/**
  * Print the Customizer-driven CSS variable overrides right after the base
  * design-system stylesheet, so admin color/typography changes always win.
  */

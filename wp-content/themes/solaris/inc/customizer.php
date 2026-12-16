@@ -289,7 +289,9 @@ function solaris_customizer_defaults() {
 		'fly_to_cart_clone_shadow'   => 0,
 		'quick_view_enabled'   => true,
 		'show_wishlist_icon'   => true,
-		'simple_product_card'  => false,
+		'product_button_style' => 'gradient',
+		'card_border_style'    => 'gradient',
+		'radiusless_theme'     => false,
 	) );
 }
 
@@ -647,6 +649,22 @@ function solaris_customize_register( $wp_customize ) {
 			)
 		);
 	}
+
+	/* ---------------------------------------------------------- Corner style */
+	$wp_customize->add_section(
+		'solaris_corners',
+		array( 'title' => __( 'Corner Style', 'solaris' ), 'panel' => 'solaris_options' )
+	);
+	$wp_customize->add_setting( 'radiusless_theme', array( 'default' => $defaults['radiusless_theme'], 'sanitize_callback' => 'solaris_sanitize_checkbox' ) );
+	$wp_customize->add_control(
+		'radiusless_theme',
+		array(
+			'label'       => __( 'Use Radiusless Theme', 'solaris' ),
+			'description' => __( 'Square corners everywhere — cards, buttons, inputs, menus, badges, modals, images. Purely decorative round art (hero solar system, jet, birds, loading spinner) keeps its shape.', 'solaris' ),
+			'section'     => 'solaris_corners',
+			'type'        => 'checkbox',
+		)
+	);
 
 	/* ----------------------------------------------------------- Typography */
 	$wp_customize->add_section(
@@ -1410,14 +1428,41 @@ function solaris_customize_register( $wp_customize ) {
 			'description' => __( 'Options for the product cards shown on the shop, category and homepage Featured Products grids.', 'solaris' ),
 		)
 	);
-	$wp_customize->add_setting( 'simple_product_card', array( 'default' => $defaults['simple_product_card'], 'sanitize_callback' => 'solaris_sanitize_checkbox' ) );
+	$wp_customize->add_setting( 'product_button_style', array( 'default' => $defaults['product_button_style'], 'sanitize_callback' => 'solaris_sanitize_select' ) );
 	$wp_customize->add_control(
-		'simple_product_card',
+		'product_button_style',
 		array(
-			'label'       => __( 'Use Super Simple Card', 'solaris' ),
-			'description' => __( 'Flat minimal card: a simple solid card border, no rounded corners anywhere on the card, and an outlined (not filled) Add to Cart button.', 'solaris' ),
+			'label'       => __( 'Button Style', 'solaris' ),
+			'description' => __( 'Look of the "Add to cart" button on product cards.', 'solaris' ),
 			'section'     => 'solaris_product_cards',
-			'type'        => 'checkbox',
+			'type'        => 'select',
+			'choices'     => array(
+				'gradient' => __( 'Gradient (default)', 'solaris' ),
+				'solid'    => __( 'Solid Color', 'solaris' ),
+				'outline'  => __( 'Outlined', 'solaris' ),
+				'soft'     => __( 'Soft Tint', 'solaris' ),
+				'dark'     => __( 'Dark', 'solaris' ),
+				'outline-fill' => __( 'Outlined, Fills on Hover', 'solaris' ),
+				'raised'   => __( 'Raised (3D)', 'solaris' ),
+				'text'     => __( 'Text Link', 'solaris' ),
+				'overlay'  => __( 'Absolute Hover on Cart', 'solaris' ),
+				'overlay-full' => __( 'Absolute Hover on Cart (Full)', 'solaris' ),
+			),
+		)
+	);
+	$wp_customize->add_setting( 'card_border_style', array( 'default' => $defaults['card_border_style'], 'sanitize_callback' => 'solaris_sanitize_select' ) );
+	$wp_customize->add_control(
+		'card_border_style',
+		array(
+			'label'       => __( 'Show Card Border', 'solaris' ),
+			'description' => __( 'Border around each product card.', 'solaris' ),
+			'section'     => 'solaris_product_cards',
+			'type'        => 'select',
+			'choices'     => array(
+				'none'     => __( 'None', 'solaris' ),
+				'gradient' => __( 'Gradient (default)', 'solaris' ),
+				'solid'    => __( 'Solid Color', 'solaris' ),
+			),
 		)
 	);
 	$wp_customize->add_setting( 'show_wishlist_icon', array( 'default' => $defaults['show_wishlist_icon'], 'sanitize_callback' => 'solaris_sanitize_checkbox' ) );

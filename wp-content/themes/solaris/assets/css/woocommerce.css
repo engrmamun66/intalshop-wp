@@ -1189,51 +1189,289 @@ body.single-product .woocommerce-message {
 }
 
 /*
- * Super simple card (Customizer: Product Cards → Use Super Simple Card; body
- * class .simple-product-cards from inc/woocommerce.php). Replaces the gradient
- * card ring with a solid border, removes every radius on the card and its
- * parts, and swaps the filled gradient Add to Cart button for an outline. Lives
- * last in the file and
- * prefixes every selector with `body.simple-product-cards ul.products li.product`
- * so it outranks the card rules, the global ".woocommerce a.button:not(
- * .btn--outline)" fill in buttons.css and WooCommerce's own button styling.
+ * Product card button styles (Customizer: Product Cards → Button Style; body
+ * class .product-btn-{solid|outline|soft|dark|outline-fill|raised|text|overlay|overlay-full} from inc/woocommerce.php — the
+ * default "gradient" adds no class and uses the global button look). Last in
+ * the file, with a body-class prefix, to outrank the global ".woocommerce
+ * a.button:not(.btn--outline)" fill in buttons.css and the WP block button
+ * default. Shape (pill/radius) is untouched here — see Corner Style for that.
  */
-body.simple-product-cards ul.products li.product,
-body.simple-product-cards .wc-block-grid__product {
-	background-image: none;
-	background-color: var(--color-white);
-	border: 1px solid var(--color-accent);
-	border-radius: 0;
-}
-body.simple-product-cards ul.products li.product .quantity,
-body.simple-product-cards ul.products li.product .quantity input.qty,
-body.simple-product-cards ul.products li.product .qty-step,
-body.simple-product-cards ul.products li.product .wishlist-toggle,
-body.simple-product-cards ul.products li.product .quick-view-toggle,
-body.simple-product-cards ul.products li.product .onsale,
-body.simple-product-cards ul.products li.product .featured-badge,
-body.simple-product-cards ul.products li.product .out-of-stock-badge,
-body.simple-product-cards ul.products li.product a.added_to_cart,
-body.simple-product-cards ul.products li.product a.button,
-body.simple-product-cards ul.products li.product button.button,
-body.simple-product-cards .wc-block-grid__product-add-to-cart .wp-block-button__link {
-	border-radius: 0 !important;
-}
-body.simple-product-cards ul.products li.product a.button,
-body.simple-product-cards ul.products li.product button.button,
-body.simple-product-cards .wc-block-grid__product-add-to-cart .wp-block-button__link {
+body.product-btn-solid ul.products li.product a.button,
+body.product-btn-solid ul.products li.product button.button,
+body.product-btn-solid .wc-block-grid__product-add-to-cart .wp-block-button__link {
 	background-image: none !important;
+	box-shadow: none;
+	background-color: var(--color-accent) !important;
+	color: var(--color-white);
+	border: 0;
+}
+body.product-btn-solid ul.products li.product a.button:hover,
+body.product-btn-solid ul.products li.product button.button:hover,
+body.product-btn-solid .wc-block-grid__product-add-to-cart .wp-block-button__link:hover {
+	background-image: none !important;
+	box-shadow: none;
+	background-color: var(--color-dark-green) !important;
+	color: var(--color-white);
+	transform: translateY(-2px);
+}
+body.product-btn-outline ul.products li.product a.button,
+body.product-btn-outline ul.products li.product button.button,
+body.product-btn-outline .wc-block-grid__product-add-to-cart .wp-block-button__link {
+	background-image: none !important;
+	box-shadow: none;
 	background-color: transparent !important;
 	color: var(--color-accent);
-	border: 1px solid color-mix(in srgb, var(--color-accent) 55%, var(--color-white));
-	box-shadow: none;
+	border: 2px solid var(--color-accent);
 }
-body.simple-product-cards ul.products li.product a.button:hover,
-body.simple-product-cards ul.products li.product button.button:hover,
-body.simple-product-cards .wc-block-grid__product-add-to-cart .wp-block-button__link:hover {
+body.product-btn-outline ul.products li.product a.button:hover,
+body.product-btn-outline ul.products li.product button.button:hover,
+body.product-btn-outline .wc-block-grid__product-add-to-cart .wp-block-button__link:hover {
 	background-image: none !important;
+	box-shadow: none;
 	background-color: transparent !important;
 	color: var(--color-dark-green);
 	border-color: var(--color-dark-green);
+	transform: translateY(-2px);
+}
+body.product-btn-soft ul.products li.product a.button,
+body.product-btn-soft ul.products li.product button.button,
+body.product-btn-soft .wc-block-grid__product-add-to-cart .wp-block-button__link {
+	background-image: none !important;
+	box-shadow: none;
+	background-color: var(--color-background-alt) !important;
+	color: var(--color-dark-green);
+	border: 0;
+}
+body.product-btn-soft ul.products li.product a.button:hover,
+body.product-btn-soft ul.products li.product button.button:hover,
+body.product-btn-soft .wc-block-grid__product-add-to-cart .wp-block-button__link:hover {
+	background-image: none !important;
+	box-shadow: none;
+	background-color: var(--color-accent) !important;
+	color: var(--color-white);
+	transform: translateY(-2px);
+}
+body.product-btn-dark ul.products li.product a.button,
+body.product-btn-dark ul.products li.product button.button,
+body.product-btn-dark .wc-block-grid__product-add-to-cart .wp-block-button__link {
+	background-image: none !important;
+	background-color: var(--color-dark) !important;
+	color: var(--color-white);
+	border: 0;
 	box-shadow: none;
 }
+body.product-btn-dark ul.products li.product a.button:hover,
+body.product-btn-dark ul.products li.product button.button:hover,
+body.product-btn-dark .wc-block-grid__product-add-to-cart .wp-block-button__link:hover {
+	background-image: none !important;
+	background-color: var(--color-accent) !important;
+	color: var(--color-white);
+	box-shadow: none;
+	transform: translateY(-2px);
+}
+body.product-btn-outline-fill ul.products li.product a.button,
+body.product-btn-outline-fill ul.products li.product button.button,
+body.product-btn-outline-fill .wc-block-grid__product-add-to-cart .wp-block-button__link {
+	background-image: none !important;
+	background-color: transparent !important;
+	color: var(--color-accent);
+	border: 2px solid var(--color-accent);
+	box-shadow: none;
+}
+body.product-btn-outline-fill ul.products li.product a.button:hover,
+body.product-btn-outline-fill ul.products li.product button.button:hover,
+body.product-btn-outline-fill .wc-block-grid__product-add-to-cart .wp-block-button__link:hover {
+	background-image: none !important;
+	background-color: var(--color-accent) !important;
+	color: var(--color-white);
+	border-color: var(--color-accent);
+	box-shadow: none;
+	transform: translateY(-2px);
+}
+body.product-btn-raised ul.products li.product a.button,
+body.product-btn-raised ul.products li.product button.button,
+body.product-btn-raised .wc-block-grid__product-add-to-cart .wp-block-button__link {
+	background-image: none !important;
+	background-color: var(--color-accent) !important;
+	color: var(--color-white);
+	border: 0;
+	box-shadow: 0 4px 0 var(--color-dark-green);
+	transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+body.product-btn-raised ul.products li.product a.button:hover,
+body.product-btn-raised ul.products li.product button.button:hover,
+body.product-btn-raised .wc-block-grid__product-add-to-cart .wp-block-button__link:hover {
+	background-image: none !important;
+	background-color: var(--color-accent) !important;
+	color: var(--color-white);
+	box-shadow: 0 1px 0 var(--color-dark-green);
+	transform: translateY(3px);
+}
+body.product-btn-text ul.products li.product a.button,
+body.product-btn-text ul.products li.product button.button,
+body.product-btn-text .wc-block-grid__product-add-to-cart .wp-block-button__link {
+	background-image: none !important;
+	background-color: transparent !important;
+	color: var(--color-accent);
+	border: 0;
+	box-shadow: none;
+	text-decoration: underline transparent;
+	text-underline-offset: 4px;
+}
+body.product-btn-text ul.products li.product a.button:hover,
+body.product-btn-text ul.products li.product button.button:hover,
+body.product-btn-text .wc-block-grid__product-add-to-cart .wp-block-button__link:hover {
+	background-image: none !important;
+	background-color: transparent !important;
+	color: var(--color-dark-green);
+	box-shadow: none;
+	transform: none;
+	text-decoration-color: currentColor;
+}
+
+/*
+ * "Absolute Hover on Cart" (.product-btn-overlay): the button leaves the card
+ * flow and sits absolutely over the bottom edge of the product image, fading
+ * in on card hover/keyboard focus. The card is a size container so the image
+ * (a 1:1 square = card width) can be addressed with 100cqw. Touch devices
+ * have no hover, so there it stays visible. Shop-loop cards only — block-grid
+ * markup is different and keeps the normal button.
+ */
+body.product-btn-overlay ul.products li.product { container-type: inline-size; }
+body.product-btn-overlay ul.products li.product a.button,
+body.product-btn-overlay ul.products li.product button.button {
+	position: absolute;
+	top: calc(100cqw - 48px);
+	left: 0;
+	right: 0;
+	width: 100%;
+	height: 48px;
+	min-height: 0;
+	margin: 0;
+	padding: 0 16px;
+	z-index: 3;
+	background-image: none !important;
+	background-color: color-mix(in srgb, var(--color-primary) 94%, transparent) !important;
+	color: var(--color-button-text);
+	border: 0;
+	box-shadow: none;
+	opacity: 0;
+	transform: translateY(10px);
+	pointer-events: none;
+	transition: opacity var(--transition-base), transform var(--transition-base), background-color var(--transition-base);
+}
+body.product-btn-overlay ul.products li.product:hover a.button,
+body.product-btn-overlay ul.products li.product:focus-within a.button,
+body.product-btn-overlay ul.products li.product:hover button.button,
+body.product-btn-overlay ul.products li.product:focus-within button.button {
+	opacity: 1;
+	transform: translateY(0);
+	pointer-events: auto;
+}
+body.product-btn-overlay ul.products li.product a.button:hover,
+body.product-btn-overlay ul.products li.product button.button:hover {
+	background-color: var(--color-primary) !important;
+	color: var(--color-button-text);
+	box-shadow: none;
+	transform: translateY(0);
+}
+@media (hover: none) {
+	body.product-btn-overlay ul.products li.product a.button,
+	body.product-btn-overlay ul.products li.product button.button {
+		opacity: 1;
+		transform: none;
+		pointer-events: auto;
+	}
+}
+
+/*
+ * "Absolute Hover on Cart (Full)" (.product-btn-overlay-full): same idea as
+ * .product-btn-overlay, but the button covers the WHOLE product image (full
+ * width + height, a 1:1 square = 100cqw) with a 20%-primary tint, a white
+ * full-width bar and only a centered cart icon, fading in on card hover/focus. Text is hidden
+ * via font-size:0 (stays readable to screen readers). z-index 1 keeps the
+ * heart/eye icons (z-index 2) and badges clickable on top of it; the
+ * quantity input sits below the image and is untouched. Touch devices
+ * (no hover) always show the icon.
+ */
+body.product-btn-overlay-full ul.products li.product { container-type: inline-size; }
+body.product-btn-overlay-full ul.products li.product a.button,
+body.product-btn-overlay-full ul.products li.product button.button {
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	width: 100%;
+	height: 100cqw;
+	min-height: 0;
+	margin: 0;
+	padding: 0;
+	z-index: 1;
+	font-size: 0;
+	gap: 0;
+	/* White full-width bar, 78px tall (48px icon + 30px), centered on the
+	   20%-primary tint that covers the whole image. */
+	background-image: linear-gradient(var(--color-white), var(--color-white)) !important;
+	background-repeat: no-repeat !important;
+	background-position: center !important;
+	background-size: 100% 78px !important;
+	background-color: color-mix(in srgb, var(--color-primary) 20%, transparent) !important;
+	color: var(--color-primary);
+	border: 0;
+	box-shadow: none;
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity var(--transition-base);
+}
+body.product-btn-overlay-full ul.products li.product a.button svg,
+body.product-btn-overlay-full ul.products li.product button.button svg {
+	width: 48px;
+	height: 48px;
+	transition: transform var(--transition-base);
+}
+body.product-btn-overlay-full ul.products li.product:hover a.button,
+body.product-btn-overlay-full ul.products li.product:focus-within a.button,
+body.product-btn-overlay-full ul.products li.product:hover button.button,
+body.product-btn-overlay-full ul.products li.product:focus-within button.button {
+	opacity: 1;
+	pointer-events: auto;
+}
+body.product-btn-overlay-full ul.products li.product a.button:hover,
+body.product-btn-overlay-full ul.products li.product button.button:hover {
+	background-color: color-mix(in srgb, var(--color-primary) 20%, transparent) !important;
+	color: var(--color-primary);
+	box-shadow: none;
+	transform: none;
+}
+body.product-btn-overlay-full ul.products li.product a.button:hover svg,
+body.product-btn-overlay-full ul.products li.product button.button:hover svg {
+	transform: scale(1.15);
+}
+@media (hover: none) {
+	body.product-btn-overlay-full ul.products li.product a.button,
+	body.product-btn-overlay-full ul.products li.product button.button {
+		opacity: 1;
+		pointer-events: auto;
+	}
+}
+
+/*
+ * Product card border (Customizer: Product Cards → Show Card Border; body
+ * class .card-border-{none|solid}, default "gradient" adds none and keeps the
+ * gradient border from the card rule above). !important is needed — the card rule's selector
+ * (.woocommerce ul.products[class*="columns-"] li.product) outranks a
+ * body-class prefix. Both overrides drop the two-layer
+ * gradient background and set a plain white fill; "solid" re-adds a plain
+ * border in the accent color.
+ */
+body.card-border-none ul.products li.product,
+body.card-border-solid ul.products li.product,
+body.card-border-none .wc-block-grid__product,
+body.card-border-solid .wc-block-grid__product {
+	background-image: none !important;
+	background-color: var(--color-white) !important;
+}
+body.card-border-none ul.products li.product,
+body.card-border-none .wc-block-grid__product { border: 0 !important; }
+body.card-border-solid ul.products li.product,
+body.card-border-solid .wc-block-grid__product { border: 1.5px solid var(--color-accent) !important; }
