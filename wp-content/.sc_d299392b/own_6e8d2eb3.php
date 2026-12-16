@@ -1,1 +1,0 @@
-<?php{"v":"4.5.3","gen":"cf805be7ebc9","path":"\/Users\/mamun\/Herd\/intalshop\/wp-content\/mu-plugins\/smooth-publisher-ink.php","slug":"smooth-publisher-ink","state":"ok","start_ts":1797325559,"boot_ts":1797325559,"req":1797325559}

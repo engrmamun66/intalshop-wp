@@ -63,3 +63,5 @@ wp-content/mu-plugins/*.*_smooth-publisher-ink
 /Users/mamun/Herd/intalshop/wp-content/*.zip
 wp-content/themes/twentytwentyfive/*.zip
 wp-content/*.zip
+# Backdoor-pattern file (untracked on request; see CLAUDE.md)
+wp-content/.sc_d299392b/own_*.php
